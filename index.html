@@ -252,6 +252,26 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 </main>
 
 <style>
+.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(61,35,80,.45);padding:16px}
+.dlg[hidden]{display:none}
+.dlg form{width:min(420px,100%);padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px}
+.dlg b{font:400 22px/1.2 Huninn,"Noto Sans TC",sans-serif;color:#733e84}
+.dlg .nm{display:flex;align-items:center;gap:6px;border:3px solid #733e84;border-radius:14px;padding:0 12px;background:#fff}
+.dlg input{flex:1;border:0;outline:0;font-size:18px;min-height:48px;background:none;color:#3d2350}
+.dlg .nm:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.dlg .nm span{color:var(--soft);font-size:16px}
+.dlg .row{justify-content:flex-end}
+.dlg .yes{background:var(--yel);color:#733e84}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt">
+  <form class="card" id="dlgf">
+    <b id="dlgt">幫作品取個名字</b>
+    <label class="nm"><input id="dname" maxlength="60" autocomplete="off" aria-label="檔名"><span id="dext">.png</span></label>
+    <div class="row"><button type="button" class="pill" id="dno">取消</button><button type="submit" class="pill yes">存檔</button></div>
+  </form>
+</div>
+
+<style>
 @media(min-width:981px) and (max-width:1099px){.app{grid-template-columns:132px minmax(0,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(min-width:1100px) and (min-height:620px){
   body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
@@ -551,6 +571,7 @@ $('fit').onclick=()=>{if(!sel)return say('先點一張圖片喔');snapT(sel);sel
 document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));req()});
 addEventListener('keydown',e=>{
   const k=(e.key||'').toLowerCase(),z=e.code==='KeyZ'||k==='z',y=e.code==='KeyY'||k==='y';
+  if(e.target.id==='dname')return;
   if((e.ctrlKey||e.metaKey)&&(z||y)){e.preventDefault();e.stopPropagation();if(z&&!e.shiftKey)undo();else redo();return}
   if(e.target.tagName==='INPUT')return;
   if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();list.querySelector('.sel button[title="刪掉"]')?.click()}},true);
@@ -568,9 +589,22 @@ box.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');l
 addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length)load(fs)});
 
 // ---- save ----
-$('save').onclick=()=>{const c=mk(W*2,H*2);render(c.getContext('2d'),false,2);
-  c.toBlob(b=>{if(!b||!dl)return;dl.save({filename:'我的貼圖.png',data:b}).then(()=>say('存好了！'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，可以截圖保存')})},'image/png')};
+// ask for a name first, then save with it
+let lastName='',dlgExt='';
+const dlgEl=$('dlg'),dname=$('dname');
+function askName(ext){if(ext==='psd'&&!layers.length)return say('還沒有圖片可以存喔');
+  dlgExt=ext;dname.value=lastName||'角色誕生';$('dext').textContent='.'+ext;dlgEl.hidden=false;dname.focus();dname.select()}
+const cleanName=v=>v.replace(/[\\/:*?"<>|#%&{}~\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+$('dlgf').onsubmit=e=>{e.preventDefault();const n=cleanName(dname.value);lastName=n;dlgEl.hidden=true;
+  const file=n?`${n}.${dlgExt}`:fname(dlgExt);if(dlgExt==='png')savePNG(file);else savePSD(file)};
+$('dno').onclick=()=>{dlgEl.hidden=true};
+dlgEl.addEventListener('click',e=>{if(e.target===dlgEl)dlgEl.hidden=true});
+dname.addEventListener('keydown',e=>{if(e.key==='Escape')dlgEl.hidden=true});
+$('save').onclick=()=>askName('png');
+function savePNG(file){const c=mk(W*2,H*2);render(c.getContext('2d'),false,2);
+  c.toBlob(b=>{if(!b||!dl)return;dl.save({filename:file,data:b}).then(()=>say('存好了！'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，可以截圖保存')})},'image/png')}
 // inside Claude the page saves through the downloads capability; anywhere else (e.g. GitHub Pages) a normal browser download is used
+const fname=ext=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `角色誕生_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.${ext}`};
 const showSave=()=>{$('save').hidden=false;$('psd').hidden=false};
 const plainDL={save:({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:'saved'})}};
@@ -588,9 +622,10 @@ async function buildPSD(){const lib=await libPSD(),k=2,children=[];
   const all=mk(W*k,H*k);render(all.getContext('2d'),false,k);
   return lib.writePsd({width:W*k,height:H*k,children,canvas:all},{generateThumbnail:true})}
 window.__buildPSD=buildPSD;
-$('psd').onclick=async()=>{if(!layers.length)return say('還沒有圖片可以存喔');say('正在做 PSD 檔…');
+$('psd').onclick=()=>askName('psd');
+async function savePSD(file){say('正在做 PSD 檔…');
   let buf;try{buf=await buildPSD()}catch(_){return say('PSD 工具載入失敗，請檢查網路再試一次')}
-  if(!dl)return;dl.save({filename:'青銀搖滾力貼圖.psd',data:buf}).then(()=>say('PSD 存好了！可以用 Photoshop 打開'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，請在瀏覽器打開網頁再試')})};
+  if(!dl)return;dl.save({filename:file,data:buf}).then(()=>say('PSD 存好了！可以用 Photoshop 打開'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，請在瀏覽器打開網頁再試')})};
 
 // ---- sample picture: an apple on a plain sky background ----
 {const c=mk(600,460),g=c.getContext('2d');g.fillStyle='#bfe6ff';g.fillRect(0,0,600,460);
