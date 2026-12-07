@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>角色誕生！</title>
+<meta name="description" content="上傳照片、去背、畫畫，做出自己的角色貼圖，可以存成 PNG 或 PSD。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="角色誕生！">
+<meta property="og:description" content="上傳照片、去背、畫畫，做出自己的角色貼圖，可以存成 PNG 或 PSD。">
+<meta property="og:url" content="https://rogertan2026.github.io/U_image_edit/">
+<meta property="og:image" content="https://rogertan2026.github.io/U_image_edit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Huninn&family=Noto+Sans+TC:wght@500;800;900&display=swap" rel="stylesheet">
@@ -20,7 +29,7 @@ body{margin:0;background:conic-gradient(var(--c1) 25%,var(--c2) 0 50%,var(--c1) 
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
-.card{background:var(--panel);border:3px solid var(--line);border-radius:20px;box-shadow:0 0 0 5px var(--coral),5px 5px 0 5px var(--line)}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:20px;box-shadow:0 0 0 5px var(--coral)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -30,13 +39,13 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px
 h1{margin:0;font:900 clamp(34px,5vw,56px)/1.1 "Noto Sans TC",sans-serif;color:var(--yel);letter-spacing:4px;padding:2px 4px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 h1 .tt{filter:url(#ol)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1 small{font:400 clamp(18px,2.2vw,24px)/1 Huninn,"Noto Sans TC",sans-serif;letter-spacing:2px;background:var(--gold);color:#733e84;-webkit-text-stroke:0;text-shadow:none;padding:8px 16px;border-radius:999px;border:3px solid #733e84;box-shadow:3px 3px 0 #733e84}
+h1 small{font:400 clamp(18px,2.2vw,24px)/1 Huninn,"Noto Sans TC",sans-serif;letter-spacing:2px;background:var(--gold);color:#733e84;-webkit-text-stroke:0;text-shadow:none;padding:8px 16px;border-radius:999px;border:3px solid #733e84;box-shadow:none}
 .fl{position:absolute;pointer-events:none;width:clamp(44px,6vw,72px);height:auto}
 .tool,.pill,.layers h2,.upl{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400}
 header p{margin:0;color:var(--ink);opacity:.8;font-size:16px;flex:1 1 260px}
-.upl{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#733e84;border:3px solid #733e84;border-radius:999px;padding:10px 20px;min-height:52px;font-weight:800;font-size:18px;box-shadow:4px 4px 0 var(--line);cursor:pointer}
-.upl:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #733e84}
-.upl{box-shadow:4px 4px 0 #733e84}
+.upl{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#733e84;border:3px solid #733e84;border-radius:999px;padding:10px 20px;min-height:52px;font-weight:800;font-size:18px;box-shadow:none;cursor:pointer}
+.upl:active{transform:translateY(1px);box-shadow:none}
+.upl{box-shadow:none}
 header{padding-left:calc(2vw + 84px)}
 @media(max-width:600px){header{padding-left:70px}}
 .upl input{position:absolute;opacity:0;width:1px;height:1px}
@@ -52,7 +61,7 @@ header{padding-left:calc(2vw + 84px)}
 </filter><g id="flower"><g fill="#f2e8b0" stroke="#d0ac16" stroke-width="3"><circle cx="50" cy="24" r="17"/><circle cx="72" cy="38" r="17"/><circle cx="68" cy="64" r="17"/><circle cx="50" cy="76" r="17"/><circle cx="32" cy="64" r="17"/><circle cx="28" cy="38" r="17"/></g><circle cx="50" cy="50" r="22" fill="#f2e8b0"/><circle cx="50" cy="50" r="11" fill="#f5a623"/></g></defs></svg>
 <header>
   <svg class="fl" viewBox="0 0 100 100" style="left:4px;top:4px;transform:rotate(-12deg)" aria-hidden="true"><use href="#flower"/></svg>
-  <h1 class="vh">青銀搖滾力 貼圖工作室</h1>
+  <h1 class="vh">角色誕生！</h1>
   <span style="flex:1"></span>
   <label class="upl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>上傳圖片<input id="file" type="file" accept="image/*" multiple></label>
 </header>
@@ -68,8 +77,8 @@ header{padding-left:calc(2vw + 84px)}
 .tool{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent;background:none;border-radius:14px;padding:8px 4px;min-height:64px;font-weight:800;font-size:15px}
 .tool svg{width:30px;height:30px}
 .tool[aria-pressed=true]{background:var(--hi);border-color:var(--line)}
-.tool.magic{background:var(--gold);color:#733e84;border-color:var(--line);box-shadow:3px 3px 0 var(--line)}
-.tool.magic:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.tool.magic{background:var(--gold);color:#733e84;border-color:var(--line);box-shadow:none}
+.tool.magic:active{transform:translateY(1px);box-shadow:none}
 .sep{height:3px;background:var(--line);opacity:.15;border-radius:3px;margin:2px 4px}
 .stagewrap{display:flex;flex-direction:column;gap:10px}
 .side{display:flex;flex-direction:column;gap:18px;min-height:0}
@@ -95,16 +104,16 @@ header{padding-left:calc(2vw + 84px)}
 .ctrl output{color:var(--soft);font-weight:600}
 input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{border:3px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--line)}
-.pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.pill{border:3px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:800;font-size:15px;box-shadow:none}
+.pill:active{transform:translateY(1px);box-shadow:none}
 .pill:disabled{opacity:.4;cursor:default}
 #pcol{width:44px;height:44px;border:3px solid var(--line);border-radius:50%;padding:0;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer}
 #pcol::-webkit-color-swatch-wrapper{padding:0}#pcol::-webkit-color-swatch{border:0;border-radius:50%;opacity:0}#pcol::-moz-color-swatch{border:0;opacity:0}
 .pill.pt[aria-pressed=true],.pill.lm[aria-pressed=true]{background:var(--coral);color:#fff}
 .hint{background:#733e84!important;color:#fff}
-.zoomb{position:absolute;right:18px;bottom:18px;border:3px solid #733e84;background:var(--yel);color:#733e84;border-radius:999px;padding:6px 14px;min-height:40px;font:400 15px/1 Huninn,"Noto Sans TC",sans-serif;box-shadow:3px 3px 0 #733e84}
+.zoomb{position:absolute;right:18px;bottom:18px;border:3px solid #733e84;background:var(--yel);color:#733e84;border-radius:999px;padding:6px 14px;min-height:40px;font:400 15px/1 Huninn,"Noto Sans TC",sans-serif;box-shadow:none}
 .zoomb[hidden]{display:none}
-.ask{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--panel);border:3px solid #733e84;border-radius:22px;padding:8px 12px;box-shadow:4px 4px 0 #733e84;width:max-content;max-width:calc(100% - 40px);animation:pop .2s ease-out}
+.ask{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--panel);border:3px solid #733e84;border-radius:22px;padding:8px 12px;box-shadow:none;width:max-content;max-width:calc(100% - 40px);animation:pop .2s ease-out}
 .ask[hidden]{display:none}.ask b{font:400 19px/1 Huninn,"Noto Sans TC",sans-serif;color:#733e84;padding:0 4px}
 .ask #lin,.ask #lout{background:var(--yel);color:#733e84}.ask .no{box-shadow:none}
 @keyframes pop{from{transform:translateX(-50%) scale(.85);opacity:0}}
@@ -258,7 +267,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
   .tg{padding:4px 2px;gap:2px;border-radius:14px}.tgl{padding:2px 0;font-size:12px;letter-spacing:0}
   .t-file{padding-top:6px;border-radius:0}
   .tool{min-height:0;padding:4px 0 3px;font-size:12.5px;line-height:1.2;gap:1px;border-width:2px;border-radius:12px;white-space:nowrap}.tool svg{width:22px;height:22px}
-  .tools .tool.magic{box-shadow:2px 2px 0 var(--line)}
+  .tools .tool.magic{box-shadow:none}
   .stagewrap{align-self:stretch;min-height:0;justify-content:center;align-items:center;overflow:hidden;gap:6px}
   .stagebox{width:fit-content;margin:16px auto;padding:6px}
   .stagebox::before{inset:-16px;padding:12px;-webkit-mask-size:auto,26px 26px;mask-size:auto,26px 26px}
@@ -284,8 +293,9 @@ const stage=document.getElementById('stage'),ctx=stage.getContext('2d');
 const $=id=>document.getElementById(id);
 const sz=$('sz'),rt=$('rt'),br=$('br'),tl=$('tl'),list=$('list'),hint=$('hint');
 const view={z:1,x:0,y:0};
-function clampView(){view.z=Math.min(8,Math.max(1,view.z));view.x=Math.min(W-W/view.z,Math.max(0,view.x));view.y=Math.min(H-H/view.z,Math.max(0,view.y));
-  const zb=$('zoomb');zb.hidden=view.z<1.01;zb.textContent='畫面 '+Math.round(view.z*100)+'%　回到原本'}
+function clampView(){view.z=Math.min(8,Math.max(.25,view.z));
+  if(view.z>=1){view.x=Math.min(W-W/view.z,Math.max(0,view.x));view.y=Math.min(H-H/view.z,Math.max(0,view.y))}else{view.x=(W-W/view.z)/2;view.y=(H-H/view.z)/2}
+  const zb=$('zoomb');zb.hidden=Math.abs(view.z-1)<.01;zb.textContent='畫面 '+Math.round(view.z*100)+'%　回到原本'}
 const SMAX=10,s2pct=v=>10*10**(v/500);
 const lassoTint=document.createElement('canvas');lassoTint.width=1000;lassoTint.height=700;
 let pen={type:'pen',color:'#733e84'},drawN=1,lasso=null,act=null,mask=null,mfix=false;
@@ -322,7 +332,9 @@ let raf=0;
 function draw(){raf=0;render(ctx,true)}
 function req(){if(!raf)raf=requestAnimationFrame(draw)}
 function render(c,ui,k=1){
-  const z=ui?view.z:1;c.setTransform(k*z,0,0,k*z,ui?-view.x*z*k:0,ui?-view.y*z*k:0);c.clearRect(0,0,W,H);
+  const z=ui?view.z:1;
+  if(ui&&z<1){c.setTransform(1,0,0,1,0,0);c.fillStyle='#e9def7';c.fillRect(0,0,c.canvas.width,c.canvas.height)}
+  c.setTransform(k*z,0,0,k*z,ui?-view.x*z*k:0,ui?-view.y*z*k:0);c.clearRect(0,0,W,H);
   if(bg==='none'){if(ui){c.fillStyle=checker;c.fillRect(0,0,W,H)}}else{c.fillStyle=bg;c.fillRect(0,0,W,H)}
   for(const L of layers){if(!L.vis)continue;
     c.save();c.translate(L.x,L.y);c.rotate(L.r);c.scale(L.s*L.f,L.s);
