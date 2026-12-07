@@ -29,6 +29,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px max(3vw,14px) 8px}
 h1{margin:0;font:900 clamp(34px,5vw,56px)/1.1 "Noto Sans TC",sans-serif;color:var(--yel);letter-spacing:4px;padding:2px 4px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 h1 .tt{filter:url(#ol)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1 small{font:400 clamp(18px,2.2vw,24px)/1 Huninn,"Noto Sans TC",sans-serif;letter-spacing:2px;background:var(--gold);color:#733e84;-webkit-text-stroke:0;text-shadow:none;padding:8px 16px;border-radius:999px;border:3px solid #733e84;box-shadow:3px 3px 0 #733e84}
 .fl{position:absolute;pointer-events:none;width:clamp(44px,6vw,72px);height:auto}
 .tool,.pill,.layers h2,.upl{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400}
@@ -51,7 +52,7 @@ header{padding-left:calc(2vw + 84px)}
 </filter><g id="flower"><g fill="#f2e8b0" stroke="#d0ac16" stroke-width="3"><circle cx="50" cy="24" r="17"/><circle cx="72" cy="38" r="17"/><circle cx="68" cy="64" r="17"/><circle cx="50" cy="76" r="17"/><circle cx="32" cy="64" r="17"/><circle cx="28" cy="38" r="17"/></g><circle cx="50" cy="50" r="22" fill="#f2e8b0"/><circle cx="50" cy="50" r="11" fill="#f5a623"/></g></defs></svg>
 <header>
   <svg class="fl" viewBox="0 0 100 100" style="left:4px;top:4px;transform:rotate(-12deg)" aria-hidden="true"><use href="#flower"/></svg>
-  <h1><span class="tt">青銀搖滾力</span><small>貼圖工作室</small></h1>
+  <h1 class="vh">青銀搖滾力 貼圖工作室</h1>
   <span style="flex:1"></span>
   <label class="upl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>上傳圖片<input id="file" type="file" accept="image/*" multiple></label>
 </header>
@@ -101,6 +102,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 #pcol::-webkit-color-swatch-wrapper{padding:0}#pcol::-webkit-color-swatch{border:0;border-radius:50%;opacity:0}#pcol::-moz-color-swatch{border:0;opacity:0}
 .pill.pt[aria-pressed=true],.pill.lm[aria-pressed=true]{background:var(--coral);color:#fff}
 .hint{background:#733e84!important;color:#fff}
+.zoomb{position:absolute;right:18px;bottom:18px;border:3px solid #733e84;background:var(--yel);color:#733e84;border-radius:999px;padding:6px 14px;min-height:40px;font:400 15px/1 Huninn,"Noto Sans TC",sans-serif;box-shadow:3px 3px 0 #733e84}
+.zoomb[hidden]{display:none}
 .ask{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--panel);border:3px solid #733e84;border-radius:22px;padding:8px 12px;box-shadow:4px 4px 0 #733e84;width:max-content;max-width:calc(100% - 40px);animation:pop .2s ease-out}
 .ask[hidden]{display:none}.ask b{font:400 19px/1 Huninn,"Noto Sans TC",sans-serif;color:#733e84;padding:0 4px}
 .ask #lin,.ask #lout{background:var(--yel);color:#733e84}.ask .no{box-shadow:none}
@@ -136,6 +139,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
     <div class="stagebox card">
       <canvas id="stage" width="1000" height="700" aria-label="畫布"></canvas>
       <div class="hint" id="hint"></div>
+      <button class="zoomb" id="zoomb" hidden></button>
       <div class="ask" id="ask" hidden role="dialog" aria-label="要刪掉哪裡">
         <b>要刪掉哪裡？</b>
         <button class="pill" id="lin">圈裡面</button>
@@ -163,6 +167,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 @media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}.side{order:3}.tools{order:2;display:grid;grid-template-columns:1fr 1fr}.t-move{order:1}.t-draw{order:2}.t-cut{order:3;grid-column:1/-1}.t-file{order:4;grid-column:1/-1}.tg{flex-direction:row;flex-wrap:wrap;align-items:stretch}.tgl{flex-basis:100%;text-align:start;padding-inline-start:6px}.tool{flex:1 1 76px}.stagewrap{order:1}.layers{order:3}}
 </style>
   <div class="side">
+    <label class="upl upl2" for="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>上傳圖片</label>
     <div class="ctrl card">
       <div class="ch"><b id="tname">移動</b><span id="ttip">拖曳圖片來移動，兩指捏一捏可以縮放</span></div>
 
@@ -269,6 +274,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
   .layers h2{font-size:19px;margin:0 4px 6px}
   .layers ul{overflow:auto;min-height:0;padding:2px}
 }
+.upl2{display:none}
+@media(min-width:1100px) and (min-height:620px){header{display:none}.upl2{display:inline-flex;align-self:stretch;justify-content:center}.app{padding-top:14px}}
 </style>
 <script>
 {
@@ -276,6 +283,9 @@ const W=1000,H=700;
 const stage=document.getElementById('stage'),ctx=stage.getContext('2d');
 const $=id=>document.getElementById(id);
 const sz=$('sz'),rt=$('rt'),br=$('br'),tl=$('tl'),list=$('list'),hint=$('hint');
+const view={z:1,x:0,y:0};
+function clampView(){view.z=Math.min(8,Math.max(1,view.z));view.x=Math.min(W-W/view.z,Math.max(0,view.x));view.y=Math.min(H-H/view.z,Math.max(0,view.y));
+  const zb=$('zoomb');zb.hidden=view.z<1.01;zb.textContent='畫面 '+Math.round(view.z*100)+'%　回到原本'}
 const SMAX=10,s2pct=v=>10*10**(v/500);
 const lassoTint=document.createElement('canvas');lassoTint.width=1000;lassoTint.height=700;
 let pen={type:'pen',color:'#733e84'},drawN=1,lasso=null,act=null,mask=null,mfix=false;
@@ -312,23 +322,23 @@ let raf=0;
 function draw(){raf=0;render(ctx,true)}
 function req(){if(!raf)raf=requestAnimationFrame(draw)}
 function render(c,ui,k=1){
-  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
+  const z=ui?view.z:1;c.setTransform(k*z,0,0,k*z,ui?-view.x*z*k:0,ui?-view.y*z*k:0);c.clearRect(0,0,W,H);
   if(bg==='none'){if(ui){c.fillStyle=checker;c.fillRect(0,0,W,H)}}else{c.fillStyle=bg;c.fillRect(0,0,W,H)}
   for(const L of layers){if(!L.vis)continue;
     c.save();c.translate(L.x,L.y);c.rotate(L.r);c.scale(L.s*L.f,L.s);
     c.drawImage(L.cvs,-L.cvs.width/2,-L.cvs.height/2);
     if(act?.t==='pen'&&act.L===L){c.globalAlpha=pen.type==='hi'?.45:1;c.drawImage(act.tmp,-L.cvs.width/2,-L.cvs.height/2);c.globalAlpha=1}
     if(ui&&mask&&mask.L===L){c.globalAlpha=.5;c.drawImage(mask.c,-L.cvs.width/2,-L.cvs.height/2);c.globalAlpha=1}
-    if(ui&&L===sel){c.lineWidth=3/L.s;c.setLineDash([12/L.s,8/L.s]);c.strokeStyle='#694187';c.strokeRect(-L.cvs.width/2,-L.cvs.height/2,L.cvs.width,L.cvs.height)}
+    if(ui&&L===sel){const u=L.s*z;c.lineWidth=3/u;c.setLineDash([12/u,8/u]);c.strokeStyle='#694187';c.strokeRect(-L.cvs.width/2,-L.cvs.height/2,L.cvs.width,L.cvs.height)}
     c.restore()}
   if(ui){const polys=(lasso?lasso.polys.map(pl=>pl.map(q=>toStage(lasso.L,q))):[]).concat(act?.t==='lasso'&&act.pts.length>1?[act.pts]:[]);
     if(polys.length){const path=pl=>{c.beginPath();pl.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.closePath()};
       // shade the union once, so overlapping circles don't get darker
       const o=lassoTint.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W,H);o.fillStyle='#a36ce3';
       for(const pl of polys){o.beginPath();pl.forEach((q,i)=>i?o.lineTo(q.x,q.y):o.moveTo(q.x,q.y));o.closePath();o.fill()}
-      c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=.3;c.drawImage(lassoTint,0,0,c.canvas.width,c.canvas.height);c.restore();
-      c.save();for(const pl of polys){path(pl);c.lineWidth=4;c.setLineDash([10,8]);c.lineDashOffset=0;c.strokeStyle='#694187';c.stroke();c.lineWidth=2;c.strokeStyle='#fff';c.lineDashOffset=10;c.stroke()}c.restore()}}
-  if(ui&&hover&&(mode==='erase'||mode==='restore'||mode==='msel'||mode==='pen')){c.beginPath();c.arc(hover.x,hover.y,+br.value/2,0,7);c.lineWidth=3;c.setLineDash([]);c.strokeStyle=mode==='pen'?(pen.color==='#ffffff'?'#888':pen.color):mode==='restore'?'#c9b44f':mode==='msel'?'#ff3b6b':'#694187';c.stroke()}
+      c.save();c.globalAlpha=.3;c.drawImage(lassoTint,0,0,W,H);c.restore();
+      c.save();for(const pl of polys){path(pl);c.lineWidth=4/z;c.setLineDash([10/z,8/z]);c.lineDashOffset=0;c.strokeStyle='#694187';c.stroke();c.lineWidth=2/z;c.strokeStyle='#fff';c.lineDashOffset=10/z;c.stroke()}c.restore()}}
+  if(ui&&hover&&(mode==='erase'||mode==='restore'||mode==='msel'||mode==='pen')){c.beginPath();c.arc(hover.x,hover.y,+br.value/2,0,7);c.lineWidth=3/z;c.setLineDash([]);c.strokeStyle=mode==='pen'?(pen.color==='#ffffff'?'#888':pen.color):mode==='restore'?'#c9b44f':mode==='msel'?'#ff3b6b':'#694187';c.stroke()}
 }
 
 // ---- size the canvas to fill the middle area on big screens ----
@@ -339,7 +349,8 @@ function fitStage(){if(!wide.matches){stage.style.width='';return}
   stage.style.width=Math.max(320,Math.floor(Math.min(r.width-extra,(r.height-extra-nh)*10/7)))+'px'}
 const fitRO=new ResizeObserver(fitStage);fitRO.observe(wrapEl);wide.addEventListener?.('change',fitStage);
 // ---- coordinates ----
-function pos(e){const b=stage.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
+function cpos(e){const b=stage.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
+function pos(e){const q=cpos(e);return{x:q.x/view.z+view.x,y:q.y/view.z+view.y}}
 function local(L,p){const dx=p.x-L.x,dy=p.y-L.y,c=Math.cos(L.r),s=Math.sin(L.r);
   return{x:(dx*c+dy*s)/(L.s*L.f)+L.cvs.width/2,y:(-dx*s+dy*c)/L.s+L.cvs.height/2}}
 function toStage(L,q){const ux=(q.x-L.cvs.width/2)*L.s*L.f,uy=(q.y-L.cvs.height/2)*L.s,c=Math.cos(L.r),s=Math.sin(L.r);return{x:L.x+ux*c-uy*s,y:L.y+ux*s+uy*c}}
@@ -466,13 +477,10 @@ function up(e){pts.delete(e.pointerId);
   if(pts.size===0)act=null;req()}
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 stage.addEventListener('pointerleave',()=>{hover=null;req()});
-// wheel: zoom the picture under the cursor (or the selected one), keeping the spot under the cursor in place
-let wheelT=0;
-stage.addEventListener('wheel',e=>{const p=pos(e);const L=(sel&&inside(sel,p))?sel:(hit(p,true)||hit(p,false)||sel);if(!L)return;e.preventDefault();
-  if(L!==sel)select(L);
-  if(performance.now()-wheelT>600)snapT(L);wheelT=performance.now();
-  const ns=Math.min(SMAX,Math.max(.1,L.s*(e.deltaY<0?1.08:1/1.08))),k=ns/L.s;
-  L.x=p.x+(L.x-p.x)*k;L.y=p.y+(L.y-p.y)*k;L.s=ns;syncCtrls();req()},{passive:false});
+// wheel: zoom the VIEW like a magnifier (pictures keep their real size), centred on the cursor
+stage.addEventListener('wheel',e=>{e.preventDefault();const q=cpos(e),p=pos(e);
+  view.z*=e.deltaY<0?1.15:1/1.15;clampView();view.x=p.x-q.x/view.z;view.y=p.y-q.y/view.z;clampView();req()},{passive:false});
+$('zoomb').onclick=()=>{view.z=1;view.x=view.y=0;clampView();req()};
 stage.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
 stage.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
 
