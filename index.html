@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青銀搖滾力 貼圖工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Huninn&family=Noto+Sans+TC:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, chunky, retro sticker book (青銀搖滾力 · 設計搖滾BAR); big buttons, few words.
+   IDEA: a sticker sheet + cutting mat — pictures get "cut out" and stuck onto a board.
+   PICTURE: the stage itself, a big board with the child's pictures on it, front and centre.
+   COLOUR and TYPE: lavender/cream checkerboard, purple scalloped frame, bubbly yellow title outlined in plum, little cream flowers; Huninn titles, Noto Sans TC body.
+   LAYOUT: tools strip | stage | layers; stacks to stage → tools → layers on narrow screens. */
+:root{color-scheme:light dark;--c1:light-dark(#c497fe,#3b2259);--c2:light-dark(#fffbe2,#2a1840);--panel:light-dark(#fffdf2,#3a2552);--ink:light-dark(#4a2660,#fbf8e6);--soft:light-dark(#8a6aa3,#cbb9de);--line:light-dark(#733e84,#140a22);--coral:light-dark(#a36ce3,#a77de0);--blue:#733e84;--yel:#ffe570;--gold:#fece7a;--mint:#fece7a;--hi:light-dark(#f3dffb,#55377a);--ring:#bacbe9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:conic-gradient(var(--c1) 25%,var(--c2) 0 50%,var(--c1) 0 75%,var(--c2) 0) 0 0/104px 104px fixed;color:var(--ink);font:16px/1.5 "Baloo 2","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:20px;box-shadow:0 0 0 5px var(--coral),5px 5px 0 5px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px max(3vw,14px) 8px}
+h1{margin:0;font:900 clamp(34px,5vw,56px)/1.1 "Noto Sans TC",sans-serif;color:var(--yel);letter-spacing:4px;padding:2px 4px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1 .tt{filter:url(#ol)}
+h1 small{font:400 clamp(18px,2.2vw,24px)/1 Huninn,"Noto Sans TC",sans-serif;letter-spacing:2px;background:var(--gold);color:#733e84;-webkit-text-stroke:0;text-shadow:none;padding:8px 16px;border-radius:999px;border:3px solid #733e84;box-shadow:3px 3px 0 #733e84}
+.fl{position:absolute;pointer-events:none;width:clamp(44px,6vw,72px);height:auto}
+.tool,.pill,.layers h2,.upl{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400}
+header p{margin:0;color:var(--ink);opacity:.8;font-size:16px;flex:1 1 260px}
+.upl{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#733e84;border:3px solid #733e84;border-radius:999px;padding:10px 20px;min-height:52px;font-weight:800;font-size:18px;box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.upl:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #733e84}
+.upl{box-shadow:4px 4px 0 #733e84}
+header{padding-left:calc(2vw + 84px)}
+@media(max-width:600px){header{padding-left:70px}}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="ol" x="-10%" y="-25%" width="125%" height="170%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="0.9" result="b"/>
+  <feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="4" intercept="-1.2"/></feComponentTransfer>
+  <feFlood flood-color="#733e84"/><feComposite in2="t" operator="in" result="o"/>
+  <feOffset in="o" dx="3" dy="4" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter><g id="flower"><g fill="#f2e8b0" stroke="#d0ac16" stroke-width="3"><circle cx="50" cy="24" r="17"/><circle cx="72" cy="38" r="17"/><circle cx="68" cy="64" r="17"/><circle cx="50" cy="76" r="17"/><circle cx="32" cy="64" r="17"/><circle cx="28" cy="38" r="17"/></g><circle cx="50" cy="50" r="22" fill="#f2e8b0"/><circle cx="50" cy="50" r="11" fill="#f5a623"/></g></defs></svg>
+<header>
+  <svg class="fl" viewBox="0 0 100 100" style="left:4px;top:4px;transform:rotate(-12deg)" aria-hidden="true"><use href="#flower"/></svg>
+  <h1><span class="tt">青銀搖滾力</span><small>貼圖工作室</small></h1>
+  <span style="flex:1"></span>
+  <label class="upl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>上傳圖片<input id="file" type="file" accept="image/*" multiple></label>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:132px minmax(0,1fr) 300px;gap:18px;padding:10px max(3vw,14px) 28px;align-items:start}
+.tools{padding:10px;display:flex;flex-direction:column;gap:10px}
+.tg{display:flex;flex-direction:column;gap:4px;border-radius:16px;padding:6px 4px}
+.tgl{font:400 13px/1 Huninn,"Noto Sans TC",sans-serif;color:var(--soft);text-align:center;padding:4px 0 2px;letter-spacing:1px}
+.t-cut{background:light-dark(#f6ecfd,#46305f)}
+.t-draw{background:light-dark(#fff4c7,#4a3a5e)}
+.t-file{border-top:3px dotted var(--coral);border-radius:0;padding-top:10px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent;background:none;border-radius:14px;padding:8px 4px;min-height:64px;font-weight:800;font-size:15px}
+.tool svg{width:30px;height:30px}
+.tool[aria-pressed=true]{background:var(--hi);border-color:var(--line)}
+.tool.magic{background:var(--gold);color:#733e84;border-color:var(--line);box-shadow:3px 3px 0 var(--line)}
+.tool.magic:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.sep{height:3px;background:var(--line);opacity:.15;border-radius:3px;margin:2px 4px}
+.stagewrap{display:flex;flex-direction:column;gap:10px}
+.side{display:flex;flex-direction:column;gap:18px;min-height:0}
+.stagebox{position:relative;padding:10px;isolation:isolate;box-shadow:0 0 0 5px var(--ring)}
+.stagebox::before{content:"";position:absolute;inset:-22px;z-index:-1;padding:18px;background:var(--coral);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(closest-side,#000 96%,#0000) 0 0/36px 36px round;mask:linear-gradient(#000 0 0) content-box,radial-gradient(closest-side,#000 96%,#0000) 0 0/36px 36px round}
+.stagebox{margin:22px}
+#stage{display:block;width:100%;height:auto;aspect-ratio:10/7;border-radius:12px;touch-action:none;background:#fff}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--line);color:#fff;padding:6px 16px;border-radius:999px;font-weight:800;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.hint.on{opacity:1}
+.drop{position:absolute;inset:10px;border-radius:12px;border:5px dashed var(--coral);background:rgba(105,65,135,.14);display:none;place-items:center;font-size:26px;font-weight:800;color:var(--coral)}
+.drop.on{display:grid}
+.ctrl{display:flex;flex-direction:column;gap:12px;padding:14px 16px}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-bottom:10px;border-bottom:3px dotted var(--coral)}
+.ch b{font:400 22px/1.1 Huninn,"Noto Sans TC",sans-serif;color:var(--line)}
+.ch span{font-size:15px;color:var(--soft)}
+.grp{display:flex;flex-direction:column;gap:12px}.grp[hidden]{display:none}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 22px}
+.lb{font-size:15px;min-width:4.5em}
+.tip{margin:0;font-size:15px;color:var(--soft)}
+.ctrl label{display:flex;flex-direction:column;font-weight:800;font-size:15px;gap:2px}
+.ctrl label span{display:flex;justify-content:space-between}
+.ctrl output{color:var(--soft);font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{border:3px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--line)}
+.pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.pill:disabled{opacity:.4;cursor:default}
+#pcol{width:44px;height:44px;border:3px solid var(--line);border-radius:50%;padding:0;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer}
+#pcol::-webkit-color-swatch-wrapper{padding:0}#pcol::-webkit-color-swatch{border:0;border-radius:50%;opacity:0}#pcol::-moz-color-swatch{border:0;opacity:0}
+.pill.pt[aria-pressed=true],.pill.lm[aria-pressed=true]{background:var(--coral);color:#fff}
+.hint{background:#733e84!important;color:#fff}
+.ask{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--panel);border:3px solid #733e84;border-radius:22px;padding:8px 12px;box-shadow:4px 4px 0 #733e84;width:max-content;max-width:calc(100% - 40px);animation:pop .2s ease-out}
+.ask[hidden]{display:none}.ask b{font:400 19px/1 Huninn,"Noto Sans TC",sans-serif;color:#733e84;padding:0 4px}
+.ask #lin,.ask #lout{background:var(--yel);color:#733e84}.ask .no{box-shadow:none}
+@keyframes pop{from{transform:translateX(-50%) scale(.85);opacity:0}}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);padding:0}
+.sw[aria-pressed=true]{outline:4px solid #733e84;outline-offset:2px}
+.note{font-size:13px;color:var(--ink);margin:0 auto;background:var(--panel);border-radius:999px;padding:4px 14px;width:fit-content;max-width:100%}
+</style>
+<main class="app">
+  <nav class="tools card" aria-label="工具">
+    <div class="tg t-move" role="group" aria-label="移動"><span class="tgl">移動</span>
+      <button class="tool" data-mode="move" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>移動</button>
+    </div>
+    <div class="tg t-cut" role="group" aria-label="刪掉背景"><span class="tgl">刪掉背景</span>
+      <button class="tool magic" id="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 15 9M14 4v3M19 9h3M18 5l2-2M11 2v1M21 13h1"/><path d="m13 7 4 4"/></svg>一鍵去背</button>
+      <button class="tool" data-mode="wand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>點顏色</button>
+      <button class="tool" data-mode="lasso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"><path d="M7 4c5-2 13 0 13 6s-8 9-12 7-6-4-5-8 1-4 4-5z"/></svg>圈起來</button>
+      <button class="tool" data-mode="msel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="7" rx="2"/><path d="M17 6h3v5l-8 2v3"/><rect x="10" y="16" width="4" height="5" rx="1"/></svg>塗範圍</button>
+      <button class="tool" data-mode="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4-4L14 6l6 6-9 9H7zM9 12l6 6M7 21h14"/></svg>橡皮擦</button>
+    </div>
+    <div class="tg t-draw" role="group" aria-label="畫畫"><span class="tgl">畫畫</span>
+      <button class="tool" data-mode="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L16 4l4 4L8 20z"/><path d="M14 6l4 4"/></svg>畫筆</button>
+    </div>
+    <div class="tg t-file" role="group" aria-label="其他">
+      <button class="tool" id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>上一步</button>
+      <button class="tool" id="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>重做</button>
+      <button class="tool" id="save" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>存成圖片</button>
+      <button class="tool" id="psd" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>存成PSD</button>
+    </div>
+  </nav>
+
+  <section class="stagewrap">
+    <div class="stagebox card">
+      <canvas id="stage" width="1000" height="700" aria-label="畫布"></canvas>
+      <div class="hint" id="hint"></div>
+      <div class="ask" id="ask" hidden role="dialog" aria-label="要刪掉哪裡">
+        <b>要刪掉哪裡？</b>
+        <button class="pill" id="lin">圈裡面</button>
+        <button class="pill" id="lout">圈外面</button>
+        <button class="pill no" id="lno">重新圈</button>
+      </div>
+      <div class="drop" id="drop">放開就加進來！</div>
+    </div>
+    <p class="note">畫布上那顆蘋果是範例圖片，可以先拿它試試「一鍵去背」，或直接上傳自己的照片。</p>
+  </section>
+
+<style>
+.layers{padding:12px}
+.layers h2{margin:2px 4px 8px;font-size:22px;line-height:1.1}
+.layers ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ly{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 10px;align-items:center;border:3px solid transparent;border-radius:14px;padding:6px;cursor:pointer}
+.ly.sel{border-color:var(--line);background:var(--hi)}
+.ly canvas{width:56px;height:56px;border-radius:10px;border:2px solid var(--line);background:repeating-conic-gradient(#e4e4e4 0 25%,#fff 0 50%) 0 0/12px 12px;grid-row:span 2}
+.ly .nm{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly .bt{display:flex;gap:4px}
+.ly .bt button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0}
+.ly .bt button svg{width:18px;height:18px}
+.ly.off canvas,.ly.off .nm{opacity:.35}
+.empty{color:var(--soft);font-size:15px;padding:8px 4px}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}.side{order:3}.tools{order:2;display:grid;grid-template-columns:1fr 1fr}.t-move{order:1}.t-draw{order:2}.t-cut{order:3;grid-column:1/-1}.t-file{order:4;grid-column:1/-1}.tg{flex-direction:row;flex-wrap:wrap;align-items:stretch}.tgl{flex-basis:100%;text-align:start;padding-inline-start:6px}.tool{flex:1 1 76px}.stagewrap{order:1}.layers{order:3}}
+</style>
+  <div class="side">
+    <div class="ctrl card">
+      <div class="ch"><b id="tname">移動</b><span id="ttip">拖曳圖片來移動，兩指捏一捏可以縮放</span></div>
+
+      <div class="grp" data-for="move">
+        <div class="sl">
+          <label><span>變大變小 <output id="szv">100%</output></span><input id="sz" type="range" min="0" max="1000" value="500"></label>
+          <label><span>轉一轉 <output id="rtv">0°</output></span><input id="rt" type="range" min="-180" max="180" value="0"></label>
+        </div>
+        <div class="row"><button class="pill" id="flip">左右翻轉</button><button class="pill" id="fit">放回中間</button></div>
+        <div class="row"><b class="lb">背景</b>
+          <button class="sw" data-bg="none" title="透明" style="background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px" aria-pressed="true"></button>
+          <button class="sw" data-bg="#ffffff" title="白色" style="background:#fff"></button>
+          <button class="sw" data-bg="#ece69a" title="奶油黃" style="background:#ece69a"></button>
+          <button class="sw" data-bg="#bfe6ff" title="天空" style="background:#bfe6ff"></button>
+          <button class="sw" data-bg="#c9f2b5" title="草地" style="background:#c9f2b5"></button>
+          <button class="sw" data-bg="#694187" title="紫色" style="background:#694187"></button>
+        </div>
+      </div>
+
+      <div class="grp" data-for="wand" hidden>
+        <div class="sl"><label><span>去背力道 <output id="tlv">中</output></span><input id="tl" type="range" min="8" max="120" value="40"></label></div>
+        <p class="tip">擦太多：把力道調小　擦不乾淨：把力道調大。調完按「上一步」再試一次。</p>
+      </div>
+
+      <div class="grp" data-for="lasso" hidden>
+        <p class="tip">沿著邊邊畫一圈，還可以再畫第二圈、第三圈加進來。圈好了，在畫布上方選要刪掉圈裡面還是圈外面。</p>
+      </div>
+
+      <div class="grp" data-for="pen" hidden>
+        <div class="row"><b class="lb">筆</b>
+          <button class="pill pt" data-pen="pen" aria-pressed="true">畫筆</button>
+          <button class="pill pt" data-pen="hi" aria-pressed="false">螢光筆</button>
+        </div>
+        <div class="row"><b class="lb">顏色</b>
+          <button class="sw pc" data-pc="#733e84" style="background:#733e84" title="紫色" aria-pressed="true"></button>
+          <button class="sw pc" data-pc="#a36ce3" style="background:#a36ce3" title="淺紫色"></button>
+          <button class="sw pc" data-pc="#222222" style="background:#222222" title="黑色"></button>
+          <button class="sw pc" data-pc="#ff5a5f" style="background:#ff5a5f" title="紅色"></button>
+          <button class="sw pc" data-pc="#ff9f1c" style="background:#ff9f1c" title="橘色"></button>
+          <button class="sw pc" data-pc="#ffd23f" style="background:#ffd23f" title="黃色"></button>
+          <button class="sw pc" data-pc="#22c08a" style="background:#22c08a" title="綠色"></button>
+          <button class="sw pc" data-pc="#3a7bff" style="background:#3a7bff" title="藍色"></button>
+          <button class="sw pc" data-pc="#ffffff" style="background:#ffffff" title="白色"></button>
+          <input type="color" id="pcol" value="#733e84" title="選別的顏色" aria-label="選別的顏色">
+        </div>
+      </div>
+
+      <div class="grp" data-for="pen msel erase" hidden>
+        <div class="sl"><label><span>筆刷大小 <output id="brv">40</output></span><input id="br" type="range" min="6" max="140" value="40"></label></div>
+      </div>
+
+      <div class="grp" data-for="pen" hidden>
+        <div class="row"><button class="pill" id="paper">新的畫紙</button></div>
+      </div>
+
+      <div class="grp" data-for="msel" hidden>
+        <div class="row"><b class="lb">塗好了</b>
+          <button class="pill" id="mdel" disabled>刪掉塗的地方</button>
+          <button class="pill" id="mkeep" disabled>只留塗的地方</button>
+        </div>
+        <div class="row"><b class="lb">塗錯了</b>
+          <button class="pill lm" id="mfix" aria-pressed="false">塗錯擦一擦</button>
+          <button class="pill" id="mclr" disabled>全部重塗</button>
+        </div>
+      </div>
+    </div>
+  <aside class="layers card" style="position:relative">
+    <svg class="fl" viewBox="0 0 100 100" style="right:-22px;top:-26px;transform:rotate(14deg)" aria-hidden="true"><use href="#flower"/></svg>
+    <h2>圖層</h2>
+    <ul id="list"></ul>
+  </aside>
+  </div>
+</main>
+
+<style>
+@media(min-width:981px) and (max-width:1099px){.app{grid-template-columns:132px minmax(0,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media(min-width:1100px) and (min-height:620px){
+  body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  header{padding-top:6px;padding-bottom:0;flex:none;gap:8px 16px}
+  h1{font-size:clamp(28px,2.4vw,38px)}
+  h1 small{font-size:17px;padding:6px 12px}
+  .fl{width:52px}
+  .upl{min-height:44px;padding:6px 16px;font-size:16px}
+  .app{flex:1;min-height:0;grid-template-columns:86px minmax(0,1fr) 290px;gap:12px;align-items:start;padding:4px 16px 12px}
+  .tools{display:flex;flex-direction:column;gap:4px;padding:5px;max-height:100%;overflow:auto;scrollbar-width:none}
+  .tools,.side{align-self:center;max-height:calc(100% - 28px);margin-bottom:28px}
+  .t-move{order:1}.t-cut{order:2}.t-draw{order:3}.t-file{order:4}
+  .tg{padding:4px 2px;gap:2px;border-radius:14px}.tgl{padding:2px 0;font-size:12px;letter-spacing:0}
+  .t-file{padding-top:6px;border-radius:0}
+  .tool{min-height:0;padding:4px 0 3px;font-size:12.5px;line-height:1.2;gap:1px;border-width:2px;border-radius:12px;white-space:nowrap}.tool svg{width:22px;height:22px}
+  .tools .tool.magic{box-shadow:2px 2px 0 var(--line)}
+  .stagewrap{align-self:stretch;min-height:0;justify-content:center;align-items:center;overflow:hidden;gap:6px}
+  .stagebox{width:fit-content;margin:16px auto;padding:6px}
+  .stagebox::before{inset:-16px;padding:12px;-webkit-mask-size:auto,26px 26px;mask-size:auto,26px 26px}
+  .note{font-size:12px;padding:2px 12px}
+  .side{max-height:100%;gap:12px}
+  .ctrl{flex:none;padding:10px 12px;gap:10px;overflow:auto;max-height:70%}
+  .ch{padding-bottom:6px}.ch b{font-size:19px}
+  .sl{grid-template-columns:minmax(0,1fr)}
+  .ctrl .row{gap:8px}.ctrl .row .lb{flex-basis:100%;min-width:0;margin-bottom:-2px}
+  .ctrl .sw,.ctrl #pcol{width:36px;height:36px;border-width:3px}
+  .ctrl .sw[aria-pressed=true]{outline-width:3px;outline-offset:2px}
+  .layers{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px}
+  .layers h2{font-size:19px;margin:0 4px 6px}
+  .layers ul{overflow:auto;min-height:0;padding:2px}
+}
+</style>
+<script>
+{
+const W=1000,H=700;
+const stage=document.getElementById('stage'),ctx=stage.getContext('2d');
+const $=id=>document.getElementById(id);
+const sz=$('sz'),rt=$('rt'),br=$('br'),tl=$('tl'),list=$('list'),hint=$('hint');
+const SMAX=10,s2pct=v=>10*10**(v/500);
+const lassoTint=document.createElement('canvas');lassoTint.width=1000;lassoTint.height=700;
+let pen={type:'pen',color:'#733e84'},drawN=1,lasso=null,act=null,mask=null,mfix=false;
+let layers=[],sel=null,mode='move',bg='none',hist=[],fut=[],hover=null,nid=1,dl=null;
+
+// checker pattern for transparent background
+const pc=document.createElement('canvas');pc.width=pc.height=28;
+{const p=pc.getContext('2d');p.fillStyle='#fff';p.fillRect(0,0,28,28);p.fillStyle='#e2e2e2';p.fillRect(0,0,14,14);p.fillRect(14,14,14,14);}
+const checker=ctx.createPattern(pc,'repeat');
+
+let hintT;
+function say(t){hint.textContent=t;hint.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>hint.classList.remove('on'),1800)}
+
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function addLayer(src,name){
+  const k=Math.min(1,2000/Math.max(src.width,src.height));
+  const w=Math.max(1,Math.round(src.width*k)),h=Math.max(1,Math.round(src.height*k));
+  const orig=mk(w,h);orig.getContext('2d').drawImage(src,0,0,w,h);
+  const cvs=mk(w,h);cvs.getContext('2d',{willReadFrequently:true}).drawImage(orig,0,0);
+  const fit=Math.min(1.5,(W*.85)/w,(H*.85)/h);
+  const off=(layers.length%5)*24;
+  const L={id:nid++,name,orig,cvs,x:W/2+off,y:H/2+off,s:fit,r:0,f:1,vis:true};
+  push(A());layers.push(L);select(L);
+}
+function select(L){if(lasso&&lasso.L!==L)clearLasso();sel=L;if(mask&&mask.L!==L)mask=null;syncCtrls();refresh()}
+function syncCtrls(){
+  const on=!!sel;[sz,rt].forEach(i=>i.disabled=!on);
+  if(on){sz.value=Math.round(Math.log10(sel.s*10)*500);rt.value=Math.round(sel.r*180/Math.PI)}
+  $('szv').textContent=Math.round(s2pct(sz.value))+'%';$('rtv').textContent=rt.value+'°';
+}
+
+// ---- drawing ----
+let raf=0;
+function draw(){raf=0;render(ctx,true)}
+function req(){if(!raf)raf=requestAnimationFrame(draw)}
+function render(c,ui,k=1){
+  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
+  if(bg==='none'){if(ui){c.fillStyle=checker;c.fillRect(0,0,W,H)}}else{c.fillStyle=bg;c.fillRect(0,0,W,H)}
+  for(const L of layers){if(!L.vis)continue;
+    c.save();c.translate(L.x,L.y);c.rotate(L.r);c.scale(L.s*L.f,L.s);
+    c.drawImage(L.cvs,-L.cvs.width/2,-L.cvs.height/2);
+    if(act?.t==='pen'&&act.L===L){c.globalAlpha=pen.type==='hi'?.45:1;c.drawImage(act.tmp,-L.cvs.width/2,-L.cvs.height/2);c.globalAlpha=1}
+    if(ui&&mask&&mask.L===L){c.globalAlpha=.5;c.drawImage(mask.c,-L.cvs.width/2,-L.cvs.height/2);c.globalAlpha=1}
+    if(ui&&L===sel){c.lineWidth=3/L.s;c.setLineDash([12/L.s,8/L.s]);c.strokeStyle='#694187';c.strokeRect(-L.cvs.width/2,-L.cvs.height/2,L.cvs.width,L.cvs.height)}
+    c.restore()}
+  if(ui){const polys=(lasso?lasso.polys.map(pl=>pl.map(q=>toStage(lasso.L,q))):[]).concat(act?.t==='lasso'&&act.pts.length>1?[act.pts]:[]);
+    if(polys.length){const path=pl=>{c.beginPath();pl.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.closePath()};
+      // shade the union once, so overlapping circles don't get darker
+      const o=lassoTint.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W,H);o.fillStyle='#a36ce3';
+      for(const pl of polys){o.beginPath();pl.forEach((q,i)=>i?o.lineTo(q.x,q.y):o.moveTo(q.x,q.y));o.closePath();o.fill()}
+      c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=.3;c.drawImage(lassoTint,0,0,c.canvas.width,c.canvas.height);c.restore();
+      c.save();for(const pl of polys){path(pl);c.lineWidth=4;c.setLineDash([10,8]);c.lineDashOffset=0;c.strokeStyle='#694187';c.stroke();c.lineWidth=2;c.strokeStyle='#fff';c.lineDashOffset=10;c.stroke()}c.restore()}}
+  if(ui&&hover&&(mode==='erase'||mode==='restore'||mode==='msel'||mode==='pen')){c.beginPath();c.arc(hover.x,hover.y,+br.value/2,0,7);c.lineWidth=3;c.setLineDash([]);c.strokeStyle=mode==='pen'?(pen.color==='#ffffff'?'#888':pen.color):mode==='restore'?'#c9b44f':mode==='msel'?'#ff3b6b':'#694187';c.stroke()}
+}
+
+// ---- size the canvas to fill the middle area on big screens ----
+const wide=matchMedia('(min-width:1100px) and (min-height:620px)');
+const wrapEl=document.querySelector('.stagewrap'),noteEl=document.querySelector('.note');
+function fitStage(){if(!wide.matches){stage.style.width='';return}
+  const r=wrapEl.getBoundingClientRect(),extra=50,nh=noteEl.offsetHeight+6;
+  stage.style.width=Math.max(320,Math.floor(Math.min(r.width-extra,(r.height-extra-nh)*10/7)))+'px'}
+const fitRO=new ResizeObserver(fitStage);fitRO.observe(wrapEl);wide.addEventListener?.('change',fitStage);
+// ---- coordinates ----
+function pos(e){const b=stage.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
+function local(L,p){const dx=p.x-L.x,dy=p.y-L.y,c=Math.cos(L.r),s=Math.sin(L.r);
+  return{x:(dx*c+dy*s)/(L.s*L.f)+L.cvs.width/2,y:(-dx*s+dy*c)/L.s+L.cvs.height/2}}
+function toStage(L,q){const ux=(q.x-L.cvs.width/2)*L.s*L.f,uy=(q.y-L.cvs.height/2)*L.s,c=Math.cos(L.r),s=Math.sin(L.r);return{x:L.x+ux*c-uy*s,y:L.y+ux*s+uy*c}}
+function inside(L,p,solid){const q=local(L,p);if(q.x<0||q.y<0||q.x>=L.cvs.width||q.y>=L.cvs.height)return false;
+  if(!solid)return true;return L.cvs.getContext('2d',{willReadFrequently:true}).getImageData(q.x|0,q.y|0,1,1).data[3]>20}
+function hit(p,solid){for(let i=layers.length-1;i>=0;i--){const L=layers[i];if(L.vis&&inside(L,p,solid))return L}return null}
+
+// ---- history ----
+// each entry restores a saved state and returns the entry that goes back again (for redo)
+function push(f){hist.push(f);if(hist.length>40)hist.shift();fut=[]}
+function P(L){const c=L.cvs.getContext('2d',{willReadFrequently:true}),w=L.cvs.width,h=L.cvs.height;
+  const mkP=d=>()=>{const cur=c.getImageData(0,0,w,h);c.putImageData(d,0,0);if(sel!==L&&layers.includes(L))select(L);else refresh();return mkP(cur)};
+  return mkP(c.getImageData(0,0,w,h))}
+const pick=L=>({x:L.x,y:L.y,s:L.s,r:L.r,f:L.f});
+function T(L){const mkT=o=>()=>{const cur=pick(L);Object.assign(L,o);if(sel!==L&&layers.includes(L))select(L);else{syncCtrls();refresh()}return mkT(cur)};return mkT(pick(L))}
+function A(){const mkA=(a,sl)=>()=>{const cur=[...layers],cs=sel;layers=[...a];select(layers.includes(sl)?sl:(layers.at(-1)||null));return mkA(cur,cs)};return mkA([...layers],sel)}
+const cp=c=>{const n=mk(c.width,c.height);n.getContext('2d').drawImage(c,0,0);return n};
+function M(){const st=m=>m?{L:m.L,c:cp(m.c)}:null;
+  const mkM=v=>()=>{const cur=st(mask);if(v&&sel!==v.L){sel=v.L;syncCtrls()}mask=v?{L:v.L,c:cp(v.c)}:null;refresh();return mkM(cur)};return mkM(st(mask))}
+function both(a,b){return()=>{const x=a(),y=b();return both(y,x)}}
+function snap(L){push(P(L))}
+function snapT(L){push(T(L))}
+function undo(){if(lasso){lasso.polys.pop();if(!lasso.polys.length)clearLasso();else{req();say('拿掉最後一圈')}return}const h=hist.pop();if(!h)return say('沒有可以回去的步驟了');fut.push(h());act=null;say('回到上一步')}
+function redo(){const f=fut.pop();if(!f)return say('沒有可以重做的步驟了');hist.push(f());act=null;say('重做一次')}
+
+// ---- background removal ----
+function flood(L,seeds){
+  const c=L.cvs.getContext('2d',{willReadFrequently:true}),w=L.cvs.width,h=L.cvs.height;
+  const img=c.getImageData(0,0,w,h),d=img.data,n=w*h;
+  const t=+tl.value,t2=t*t*3;
+  const seen=new Uint8Array(n),src=new Int32Array(n),q=new Int32Array(n);let qh=0,qt=0;
+  for(const i of seeds){if(i>=0&&i<n&&!seen[i]){seen[i]=1;src[i]=i;q[qt++]=i}}
+  while(qh<qt){const i=q[qh++],x=i%w,s=src[i]*4;
+    const nb=[x>0?i-1:-1,x<w-1?i+1:-1,i-w,i+w];
+    for(const j of nb){if(j<0||j>=n||seen[j])continue;const k=j*4;
+      if(d[k+3]<20){seen[j]=1;src[j]=src[i];q[qt++]=j;continue}
+      const a=d[k]-d[s],b=d[k+1]-d[s+1],e=d[k+2]-d[s+2];
+      if(a*a+b*b+e*e<=t2){seen[j]=1;src[j]=src[i];q[qt++]=j}}}
+  for(let i=0;i<n;i++)if(seen[i])d[i*4+3]=0;
+  // soften the cut edge a little
+  for(let i=0;i<n;i++){if(seen[i])continue;const x=i%w;
+    if((x>0&&seen[i-1])||(x<w-1&&seen[i+1])||(i>=w&&seen[i-w])||(i+w<n&&seen[i+w]))d[i*4+3]=d[i*4+3]>>1}
+  c.putImageData(img,0,0);return qt
+}
+function autoCut(){
+  if(!sel){say('先點一張圖片喔');return}
+  const w=sel.cvs.width,h=sel.cvs.height,s=[];
+  for(let x=0;x<w;x++){s.push(x,(h-1)*w+x)}for(let y=0;y<h;y++){s.push(y*w,y*w+w-1)}
+  snap(sel);const n=flood(sel,s);refresh();
+  say(n>w*h*.9?'好像擦太多了，按「上一步」再把力道調小':'背景不見了！沒擦乾淨的地方可以用橡皮擦')
+}
+
+// ---- brushes ----
+function dab(L,p){const q=local(L,p),r=+br.value/2/L.s,c=L.cvs.getContext('2d',{willReadFrequently:true});
+  c.save();c.beginPath();c.arc(q.x,q.y,r,0,7);
+  if(mode==='erase'){c.globalCompositeOperation='destination-out';c.fill()}else{c.clip();c.clearRect(0,0,L.cvs.width,L.cvs.height);c.drawImage(L.orig,0,0)}
+  c.restore()}
+function stroke(L,a,b,f=dab){const dist=Math.hypot(b.x-a.x,b.y-a.y),step=Math.max(1,+br.value/5),n=Math.ceil(dist/step);
+  for(let i=1;i<=n;i++)f(L,{x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n})}
+// ---- pen: draws on its own "我的畫" layer ----
+function newPaper(){push(A());const L={id:nid++,name:'我的畫 '+drawN++,orig:mk(W,H),cvs:mk(W,H),x:W/2,y:H/2,s:1,r:0,f:1,vis:true,draw:true};
+  L.cvs.getContext('2d',{willReadFrequently:true});layers.push(L);select(L);return L}
+function penSeg(a,q0,q1){const g=a.tmp.getContext('2d');g.lineCap=g.lineJoin='round';
+  g.lineWidth=+br.value/a.L.s*(pen.type==='hi'?1.6:.5);
+  g.strokeStyle=pen.color;
+  g.beginPath();g.moveTo(q0.x,q0.y);g.lineTo(q1.x+(q0.x===q1.x&&q0.y===q1.y?.01:0),q1.y);g.stroke()}
+// ---- paint-to-select mask ----
+function maskFor(L){if(!mask||mask.L!==L)mask={L,c:mk(L.cvs.width,L.cvs.height)};return mask.c}
+function mdab(L,p){const q=local(L,p),r=+br.value/2/L.s,c=maskFor(L).getContext('2d');
+  c.save();c.globalCompositeOperation=mfix?'destination-out':'source-over';c.fillStyle='#ff3b6b';c.beginPath();c.arc(q.x,q.y,r,0,7);c.fill();c.restore()}
+function applyMask(op){if(!mask)return;const L=mask.L,c=L.cvs.getContext('2d',{willReadFrequently:true});push(both(P(L),M()));
+  c.save();c.globalCompositeOperation=op;c.drawImage(mask.c,0,0);c.restore();mask=null;refresh();
+  say(op==='destination-out'?'塗的地方刪掉了！':'只留下塗的地方了！')}
+function dropMask(){if(!mask)return;mask=null;refresh()}
+function updMask(){['mdel','mkeep','mclr'].forEach(id=>$(id).disabled=!mask)}
+
+// ---- pointer ----
+const pts=new Map();
+stage.addEventListener('pointerdown',e=>{
+  stage.setPointerCapture(e.pointerId);const p=pos(e);
+  // middle button: drag the picture under the cursor, whatever tool is on
+  if(e.button===1){e.preventDefault();const L=hit(p,true)||hit(p,false)||sel;if(!L)return;
+    if(L!==sel)select(L);act={t:'drag',dx:p.x-L.x,dy:p.y-L.y,b:T(L),o:pick(L),mid:1};stage.style.cursor='grabbing';return}
+  pts.set(e.pointerId,p);
+  if(pts.size===2&&sel){const [a,b]=[...pts.values()];act={t:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:sel.s};snapT(sel);return}
+  if(mode==='move'){const L=hit(p,true)||hit(p,false);if(!L){select(null);return}
+    if(L!==sel)select(L);act={t:'drag',dx:p.x-L.x,dy:p.y-L.y,b:T(L),o:pick(L)}}
+  else if(mode==='wand'){const L=(sel&&inside(sel,p))?sel:hit(p,false);if(!L){say('點在圖片上想擦掉的顏色');return}
+    if(L!==sel)select(L);const q=local(L,p);snap(L);flood(L,[(q.y|0)*L.cvs.width+(q.x|0)]);refresh()}
+  else if(mode==='pen'){let L=sel;if(L&&L.draw)push(P(L));else L=newPaper();
+    const q=local(L,p);act={t:'pen',L,tmp:mk(L.cvs.width,L.cvs.height),last:q,hue:Math.random()*360|0};penSeg(act,q,q);req()}
+  else if(mode==='msel'){
+    const near=L=>{const q=local(L,p),r=+br.value/2/L.s;return q.x>-r&&q.y>-r&&q.x<L.cvs.width+r&&q.y<L.cvs.height+r};
+    const L=(sel&&near(sel))?sel:hit(p,false);
+    if(!L){if(mask){dropMask();say('塗的顏色清掉了')}else say(layers.length?'在圖片上塗塗看':'先上傳一張圖片喔');return}
+    if(L!==sel)select(L);push(M());mdab(L,p);act={t:'mpaint',last:p};req()}
+  else if(mode==='lasso'){const L=(sel&&inside(sel,p))?sel:(hit(p,false)||sel);if(!L){say('先上傳一張圖片喔');return}
+    if(L!==sel)select(L);act={t:'lasso',pts:[p]};req()}
+  else{if(!sel){const L=hit(p,false);if(!L){say('先點一張圖片喔');return}select(L)}
+    snap(sel);dab(sel,p);act={t:'paint',last:p};req()}
+});
+stage.addEventListener('pointermove',e=>{
+  const p=pos(e);hover=p;if(pts.has(e.pointerId))pts.set(e.pointerId,p);
+  if(act?.t==='pinch'&&pts.size===2){const [a,b]=[...pts.values()];sel.s=Math.min(SMAX,Math.max(.1,act.s0*Math.hypot(a.x-b.x,a.y-b.y)/act.d0));syncCtrls()}
+  else if(act?.t==='drag'){sel.x=p.x-act.dx;sel.y=p.y-act.dy}
+  else if(act?.t==='paint'){stroke(sel,act.last,p);act.last=p}
+  else if(act?.t==='pen'){const q=local(act.L,p);penSeg(act,act.last,q);act.last=q}
+  else if(act?.t==='mpaint'){stroke(sel,act.last,p,mdab);act.last=p}
+  else if(act?.t==='lasso'){const l=act.pts.at(-1);if(Math.hypot(p.x-l.x,p.y-l.y)>3)act.pts.push(p)}
+  req()});
+function clearLasso(){lasso=null;$('ask').hidden=true;req()}
+function lassoCut(where){if(!lasso)return;const {L,polys}=lasso;clearLasso();if(!layers.includes(L))return;
+  const m=mk(L.cvs.width,L.cvs.height),g=m.getContext('2d');g.fillStyle='#000';
+  for(const pl of polys){g.beginPath();pl.forEach((r,i)=>i?g.lineTo(r.x,r.y):g.moveTo(r.x,r.y));g.closePath();g.fill()}
+  const c=L.cvs.getContext('2d',{willReadFrequently:true});snap(L);
+  c.save();c.globalCompositeOperation=where==='in'?'destination-out':'destination-in';c.drawImage(m,0,0);c.restore();
+  refresh();say(where==='in'?'圈裡面的刪掉了！':'圈外面的刪掉了！')}
+function up(e){pts.delete(e.pointerId);
+  if(act?.mid){stage.style.cursor=mode==='move'?'grab':'crosshair'}
+  if(act?.t==='pen'){const a=act;act=null;const c=a.L.cvs.getContext('2d',{willReadFrequently:true});c.save();c.globalAlpha=pen.type==='hi'?.45:1;c.drawImage(a.tmp,0,0);c.restore();refresh()}
+  if(act?.t==='drag'&&(sel.x!==act.o.x||sel.y!==act.o.y))push(act.b);if(act?.t==='paint')refresh();
+  if(act?.t==='mpaint'){updMask();if(mask)say('塗好了按下面「刪掉塗的地方」或「只留塗的地方」')}
+  if(act?.t==='lasso'&&sel){const ps=act.pts;act=null;if(ps.length<3)say('要畫一個圈圈喔');else{const lp=ps.map(q=>local(sel,q));if(lasso&&lasso.L===sel)lasso.polys.push(lp);else lasso={L:sel,polys:[lp]};$('ask').hidden=false;req()}}
+  if(pts.size===0)act=null;req()}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('pointerleave',()=>{hover=null;req()});
+// wheel: zoom the picture under the cursor (or the selected one), keeping the spot under the cursor in place
+let wheelT=0;
+stage.addEventListener('wheel',e=>{const p=pos(e);const L=(sel&&inside(sel,p))?sel:(hit(p,true)||hit(p,false)||sel);if(!L)return;e.preventDefault();
+  if(L!==sel)select(L);
+  if(performance.now()-wheelT>600)snapT(L);wheelT=performance.now();
+  const ns=Math.min(SMAX,Math.max(.1,L.s*(e.deltaY<0?1.08:1/1.08))),k=ns/L.s;
+  L.x=p.x+(L.x-p.x)*k;L.y=p.y+(L.y-p.y)*k;L.s=ns;syncCtrls();req()},{passive:false});
+stage.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+stage.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
+
+// ---- layers panel ----
+const ic={up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M5 12l7 7 7-7"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
+function btn(k,label,fn){const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+ic[k]+'</svg>';
+  b.onclick=ev=>{ev.stopPropagation();fn()};return b}
+function move(L,dir){const i=layers.indexOf(L),j=i+dir;if(j<0||j>=layers.length)return;push(A());layers.splice(i,1);layers.splice(j,0,L);refresh()}
+function refresh(){
+  list.textContent='';updMask();
+  if(!layers.length){const li=document.createElement('li');li.className='empty';li.textContent='還沒有圖片，按上面的「上傳圖片」或把圖片拖進畫布。';list.append(li)}
+  for(const L of [...layers].reverse()){
+    const li=document.createElement('li');li.className='ly'+(L===sel?' sel':'')+(L.vis?'':' off');
+    const th=mk(112,112),tc=th.getContext('2d'),k=Math.min(112/L.cvs.width,112/L.cvs.height);
+    tc.drawImage(L.cvs,(112-L.cvs.width*k)/2,(112-L.cvs.height*k)/2,L.cvs.width*k,L.cvs.height*k);
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=L.name;
+    const bt=document.createElement('div');bt.className='bt';
+    bt.append(btn('up','往上一層',()=>move(L,1)),btn('down','往下一層',()=>move(L,-1)),
+      btn('eye',L.vis?'藏起來':'顯示',()=>{L.vis=!L.vis;refresh()}),
+      btn('del','刪掉',()=>{push(A());layers.splice(layers.indexOf(L),1);if(sel===L)select(layers.at(-1)||null);else refresh();say('刪掉了，按「上一步」可以救回來')}));
+    li.append(th,nm,bt);li.onclick=()=>select(L);list.append(li)}
+  req()}
+
+// ---- controls ----
+const TIPS=()=>({move:'拖曳圖片來移動，兩指捏一捏可以縮放',pen:'在畫布上畫畫，會畫在「我的畫」圖層',wand:'點一下圖片上想擦掉的顏色',msel:mfix?'塗錯的地方塗一塗就會擦掉':'把要處理的地方塗上顏色，再選要刪掉還是留下',lasso:'沿著邊邊畫圈，可以畫好幾圈連在一起，再選要刪掉哪裡',erase:'在圖片上塗抹，把不要的擦掉'});
+const NAMES={move:'移動',pen:'畫筆',wand:'點顏色',msel:'塗範圍',lasso:'圈起來',erase:'橡皮擦'};
+function setMode(m,tip){if(m!=='lasso')clearLasso();if(m!=='msel')dropMask();mode=m;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));
+  document.querySelectorAll('.grp').forEach(g=>g.hidden=!g.dataset.for.split(' ').includes(m));
+  $('tname').textContent=NAMES[m];$('ttip').textContent=tip||TIPS()[m];
+  stage.style.cursor=m==='move'?'grab':'crosshair';req()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);say(TIPS()[mode])});
+$('auto').onclick=()=>{autoCut();setMode('wand','剛剛用了一鍵去背。擦太多或太少，就調整力道，按「上一步」再試一次');$('tname').textContent='一鍵去背';};
+const penMode=()=>{if(mode!=='pen')document.querySelector('[data-mode=pen]').click()};
+document.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{pen.type=b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',x===b));penMode()});
+function setColor(v,btn){pen.color=v;
+  document.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===btn));penMode();req()}
+document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>setColor(b.dataset.pc,b));
+$('pcol').oninput=e=>setColor(e.target.value,null);
+$('paper').onclick=()=>{newPaper();penMode();say('拿到一張新的畫紙了！')};
+$('mdel').onclick=()=>applyMask('destination-out');
+$('mkeep').onclick=()=>applyMask('destination-in');
+$('mclr').onclick=()=>{push(M());mask=null;refresh();say('清乾淨了，重新塗吧')};
+$('mfix').onclick=()=>{mfix=!mfix;$('mfix').setAttribute('aria-pressed',mfix);document.querySelector('[data-mode=msel]').click();if(mfix)say('現在塗下去會把顏色擦掉')};
+$('lin').onclick=()=>lassoCut('in');$('lout').onclick=()=>lassoCut('out');$('lno').onclick=()=>{if(!lasso)return;lasso.polys.pop();if(!lasso.polys.length)clearLasso();else req();say('最後一圈拿掉了，再畫一次吧')};
+$('undo').onclick=undo;$('redo').onclick=redo;
+let tStart=null;
+[sz,rt].forEach(i=>{i.addEventListener('pointerdown',()=>{if(sel)snapT(sel)});i.addEventListener('keydown',()=>{if(sel&&!tStart){snapT(sel);tStart=1}});i.addEventListener('change',()=>tStart=null)});
+sz.oninput=()=>{if(sel){sel.s=s2pct(sz.value)/100}$('szv').textContent=Math.round(s2pct(sz.value))+'%';req()};
+rt.oninput=()=>{if(sel){sel.r=rt.value*Math.PI/180}$('rtv').textContent=rt.value+'°';req()};
+br.oninput=()=>{$('brv').textContent=br.value;req()};
+tl.oninput=()=>{$('tlv').textContent=tl.value<25?'輕':tl.value<60?'中':'強'};
+$('flip').onclick=()=>{if(!sel)return say('先點一張圖片喔');snapT(sel);sel.f*=-1;req()};
+$('fit').onclick=()=>{if(!sel)return say('先點一張圖片喔');snapT(sel);sel.x=W/2;sel.y=H/2;sel.r=0;sel.s=Math.min(1.5,(W*.85)/sel.cvs.width,(H*.85)/sel.cvs.height);syncCtrls();req()};
+document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));req()});
+addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase(),z=e.code==='KeyZ'||k==='z',y=e.code==='KeyY'||k==='y';
+  if((e.ctrlKey||e.metaKey)&&(z||y)){e.preventDefault();e.stopPropagation();if(z&&!e.shiftKey)undo();else redo();return}
+  if(e.target.tagName==='INPUT')return;
+  if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();list.querySelector('.sel button[title="刪掉"]')?.click()}},true);
+
+// ---- loading images ----
+function load(files){for(const f of files){if(!f.type.startsWith('image/'))continue;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{addLayer(im,f.name.replace(/\.[^.]+$/,'').slice(0,30)||'圖片');URL.revokeObjectURL(url);say('加進來了！試試「一鍵去背」')};
+  im.onerror=()=>{say('這張圖片打不開，換一張試試');URL.revokeObjectURL(url)};im.src=url}}
+$('file').onchange=e=>{load(e.target.files);e.target.value=''};
+const box=document.querySelector('.stagebox'),drop=$('drop');
+box.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')});
+box.addEventListener('dragleave',e=>{if(!box.contains(e.relatedTarget))drop.classList.remove('on')});
+box.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');load(e.dataTransfer.files)});
+addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length)load(fs)});
+
+// ---- save ----
+$('save').onclick=()=>{const c=mk(W*2,H*2);render(c.getContext('2d'),false,2);
+  c.toBlob(b=>{if(!b||!dl)return;dl.save({filename:'我的貼圖.png',data:b}).then(()=>say('存好了！'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，可以截圖保存')})},'image/png')};
+// inside Claude the page saves through the downloads capability; anywhere else (e.g. GitHub Pages) a normal browser download is used
+const showSave=()=>{$('save').hidden=false;$('psd').hidden=false};
+const plainDL={save:({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:'saved'})}};
+try{if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;if(d)showSave()}).catch(()=>{});else{dl=plainDL;showSave()}}catch(_){dl=plainDL;showSave()}
+// ---- PSD: every layer stays its own Photoshop layer (sizes, turns and flips are applied) ----
+let agp=null;
+function libPSD(){return agp||(agp=new Promise((ok,no)=>{if(window.agPsd)return ok(window.agPsd);
+  const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/ag-psd@34.2.0/dist/bundle.js';
+  sc.onload=()=>window.agPsd?ok(window.agPsd):no();sc.onerror=()=>{agp=null;no()};document.head.append(sc)}))}
+function flatLayer(L,k){const c=mk(W*k,H*k),g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);
+  g.translate(L.x,L.y);g.rotate(L.r);g.scale(L.s*L.f,L.s);g.drawImage(L.cvs,-L.cvs.width/2,-L.cvs.height/2);return c}
+async function buildPSD(){const lib=await libPSD(),k=2,children=[];
+  if(bg!=='none'){const b=mk(W*k,H*k),g=b.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,W*k,H*k);children.push({name:'背景',canvas:b})}
+  for(const L of layers)children.push({name:L.name,canvas:flatLayer(L,k),hidden:!L.vis});
+  const all=mk(W*k,H*k);render(all.getContext('2d'),false,k);
+  return lib.writePsd({width:W*k,height:H*k,children,canvas:all},{generateThumbnail:true})}
+window.__buildPSD=buildPSD;
+$('psd').onclick=async()=>{if(!layers.length)return say('還沒有圖片可以存喔');say('正在做 PSD 檔…');
+  let buf;try{buf=await buildPSD()}catch(_){return say('PSD 工具載入失敗，請檢查網路再試一次')}
+  if(!dl)return;dl.save({filename:'青銀搖滾力貼圖.psd',data:buf}).then(()=>say('PSD 存好了！可以用 Photoshop 打開'),err=>{if(err?.code!=='declined')say('這裡沒辦法存檔，請在瀏覽器打開網頁再試')})};
+
+// ---- sample picture: an apple on a plain sky background ----
+{const c=mk(600,460),g=c.getContext('2d');g.fillStyle='#bfe6ff';g.fillRect(0,0,600,460);
+  g.fillStyle='#e8343a';g.beginPath();g.arc(255,260,120,0,7);g.arc(345,260,120,0,7);g.fill();
+  g.fillStyle='#ff7a7e';g.beginPath();g.ellipse(230,215,30,48,-.5,0,7);g.fill();
+  g.strokeStyle='#6b3d1e';g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(300,150);g.quadraticCurveTo(305,110,325,85);g.stroke();
+  g.fillStyle='#3cb043';g.beginPath();g.ellipse(360,110,48,22,-.4,0,7);g.fill();
+  g.fillStyle='#1d1a3a';g.beginPath();g.arc(265,265,12,0,7);g.arc(335,265,12,0,7);g.fill();
+  g.strokeStyle='#1d1a3a';g.lineWidth=8;g.beginPath();g.arc(300,300,34,.2,Math.PI-.2);g.stroke();
+  addLayer(c,'範例：蘋果');hist=[];fut=[]}
+stage.style.cursor='grab';
+}
+</script>
+</body>
+</html>
